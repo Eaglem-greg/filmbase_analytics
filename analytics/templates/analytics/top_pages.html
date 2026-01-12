@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Топ просматриваемых страниц</title>
+</head>
+<body>
+    <h1>Топ-10 самых просматриваемых страниц</h1>
+    <form method="get">
+        <label>
+            Начало:
+            <input type="date" name="start" value="{{ start }}" required>
+        </label>
+        <label>
+            Конец:
+            <input type="date" name="end" value="{{ end }}" required>
+        </label>
+        <button type="submit">Показать</button>
+    </form>
+
+    {% if top_pages %}
+        <ol>
+        {% for page in top_pages %}
+            <li>
+                <a href="{{ page.url }}" target="_blank">{{ page.url }}</a>
+                — {{ page.view_count }} просмотров
+            </li>
+        {% endfor %}
+        </ol>
+    {% elif start and end %}
+        <p>За указанный период нет данных.</p>
+    {% endif %}
+</body>
+</html>
